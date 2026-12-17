@@ -1,20 +1,21 @@
-"""One Image: A Friendly Robot Trying to Bake Bread.
+"""Entry for: One Image: A Friendly Robot Trying to Bake Bread.
 
-Entry for the make.fun bounty. The artwork (robot-baking-bread.png) was
-generated with an AI image model from the prompt:
-"A friendly small kitchen robot covered in flour, proudly holding up a
-freshly baked golden loaf of bread with both hands, beaming with pride,
-cozy warm bakery kitchen background, soft morning light, charming
-Pixar-style 3D render, highly detailed, no text"
+Copies the bundled artwork next to this file to /output/entry.png.
 """
 
+import shutil
 from pathlib import Path
-
-IMAGE = Path(__file__).parent / "robot-baking-bread.png"
 
 
 def main() -> None:
-    print(f"Artwork: {IMAGE} ({IMAGE.stat().st_size} bytes)")
+    source = Path(__file__).resolve().parent / "robot-baking-bread.png"
+    if not source.is_file():
+        raise FileNotFoundError(f"Artwork not found: {source}")
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    destination = output_dir / "entry.png"
+    shutil.copyfile(source, destination)
+    print(f"Wrote {destination} ({destination.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
